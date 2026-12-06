@@ -60,3 +60,8 @@ python3 -m demo.server --bind 192.168.55.1 --port 8765
 Open `http://192.168.55.1:8765/live.html` for the live camera interface. The live page records continuously until **Stop** is pressed. Capture and saved replay outputs are written locally and are ignored by Git.
 
 The Jetson deployment uses its system's JetPack/CUDA and ONNX Runtime setup; `requirements-windows.txt` is for the Windows development environment and is not a Jetson install manifest.
+
+Sources
+YOLOv8n: Ultralytics YOLOv8 – GitHub · Documentation · AGPL-3.0 License
+BirdTrace FastViT-MA36-10K: Model card (10,480 classes, FP32 ONNX) · CC BY-NC 4.0 License
+BirdNET v3: Official GitHub repository · Model releases on Zenodo
