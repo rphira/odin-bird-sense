@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odin | Live camera</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101813;color:#f5f8ee;font:18px system-ui,sans-serif}
+main{width:min(96vw,1280px);margin:2vh auto}
+h1{font-size:clamp(1.5rem,3vw,2.4rem);margin:.4rem 0}
+a{color:#bbd9a8}
+#stage{display:grid;place-items:center;height:min(67vh,720px);background:#070b08;border-radius:12px}
+#stage img{display:block;width:100%;height:100%;object-fit:contain;min-height:0}
+#stage img[hidden]{display:none}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+article{background:#1b2b21;border:1px solid #435749;border-radius:12px;padding:12px 18px}
+h2{font-size:1rem;text-transform:uppercase;letter-spacing:.11em;color:#bbd9a8;margin:0 0 4px}
+p{font-size:clamp(1.05rem,2.6vw,2.4rem);font-weight:700;margin:0}
+footer{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+button{background:#bbd9a8;color:#101813;border:0;border-radius:8px;padding:.5rem .85rem;font:inherit;cursor:pointer}
+button:disabled{opacity:.55}
+#status{font-size:1rem;font-weight:400}
+#explanation{font-size:1.05rem;line-height:1.5;font-weight:400;margin:.8rem 0}
+</style>
+<main>
+<nav><a href="./">Saved replays</a></nav>
+<h1>Odin Live</h1>
+<div id="stage"><span id="placeholder">Camera ready</span><img id="preview" alt="Live Jetson camera" hidden></div>
+<section aria-label="Live bird predictions">
+  <article><h2>Seen</h2><p id="seen">Waiting for video</p></article>
+  <article><h2>Heard</h2><p id="heard">Waiting for audio</p><small id="window"></small></article>
+</section>
+<footer>
+  <button id="record" type="button">Record</button>
+  <button id="stop" type="button" disabled>Stop</button>
+  <button id="explain" type="button" disabled>Explain</button>
+  <button id="fullscreen" type="button">Fullscreen</button>
+  <a id="replay" href="?clip=live" hidden>Watch this recording</a>
+  <p id="status" role="status"></p>
+</footer>
+<p id="explanation" aria-live="polite"></p>
+</main>
+<script type="module">
+const el = id => document.getElementById(id);
+const preview = el('preview');
+const record = el('record');
+const stop = el('stop');
+const explain = el('explain');
+const replay = el('replay');
+replay.href = './?clip=live';
+let watching = false;
+
+function render(state) {
+  const active = ['recording', 'stopping'].includes(state.status);
+  record.disabled = active;
+  stop.disabled = state.status !== 'recording';
+  explain.disabled = state.status !== 'done';
+  if (active && !watching) {
+    preview.src = '/api/live/preview?' + Date.now();
+    el('placeholder').hidden = true;
+    preview.hidden = false;
+    watching = true;
+  }
+  if (!active && watching) {
+    preview.removeAttribute('src');
+    preview.hidden = true;
+    el('placeholder').hidden = false;
+    watching = false;
+  }
+  el('placeholder').textContent = state.status === 'done' ? 'Recording saved' : 'Camera ready';
+  el('seen').textContent = state.seen
+    ? state.seen.birds.map(b => b.predictions[0]?.[0]).filter(Boolean).join(' · ') || 'No bird seen'
+    : 'Waiting for video';
+  el('heard').textContent = state.heard
+    ? state.heard.birds.map(b => b.species).join(' · ') || 'No bird heard'
+    : 'Waiting for the first 3 seconds';
+  el('window').textContent = state.heard
+    ? `${state.heard.start_s.toFixed(1)}–${state.heard.end_s.toFixed(1)} s` : '';
+  replay.hidden = state.status !== 'done';
+  if (state.status === 'done') replay.href = './?clip=live&recording=' + Date.now();
+  el('status').textContent = state.status === 'recording' ? 'Recording · live preview is muted'
+    : state.status === 'stopping' ? 'Stopping and saving the recording…'
+    : state.status === 'error' ? state.error : '';
+}
+
+async function poll() {
+  try {
+    const response = await fetch('/api/live', {cache: 'no-store'});
+    if (!response.ok) throw new Error('Live capture requires the Jetson Odin server.');
+    render(await response.json());
+  } catch (error) {
+    el('status').textContent = error.message;
+    return;
+  }
+  setTimeout(poll, watching ? 250 : 1000);
+}
+record.addEventListener('click', async () => {
+  record.disabled = true;
+  el('explanation').textContent = '';
+  try {
+    const response = await fetch('/api/live/start', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}',
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    render(data);
+  } catch (error) {
+    el('status').textContent = error.message;
+    record.disabled = false;
+  }
+});
+stop.addEventListener('click', async () => {
+  stop.disabled = true;
+  try {
+    const response = await fetch('/api/live/stop', {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: '{}',
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    render(data);
+  } catch (error) {
+    el('status').textContent = error.message;
+    stop.disabled = false;
+  }
+});
+explain.addEventListener('click', async () => {
+  explain.disabled = true;
+  el('explanation').textContent = 'Generating an explanation…';
+  try {
+    const response = await fetch('/api/explain', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({report: 'live.json'}),
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error);
+    el('explanation').textContent = data.text + ` (${data.seconds} s)`;
+  } catch (error) {
+    el('explanation').textContent = error.message;
+  } finally {
+    explain.disabled = false;
+  }
+});
+el('fullscreen').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.querySelector('main').requestFullscreen();
+  } catch (error) { el('status').textContent = error.message; }
+});
+poll();
+</script>
+</html>

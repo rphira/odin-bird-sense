@@ -1,0 +1,20 @@
+{
+  "Great Spotted Woodpecker": {
+    "photo": "woodpecker.jpg",
+    "photoCredit": "Photo: Sławomir Staszczuk · Wikimedia Commons, DendrocoposMajor.jpg · CC BY-SA 3.0",
+    "audio": "XC1050128-clean.wav",
+    "audioCredit": "Drumming excerpt: Rostyslav Romanyshyn · Xeno-canto XC1050128 · CC BY-NC-SA 4.0"
+  },
+  "Great Tit": {
+    "photo": "great-tit.jpg",
+    "photoCredit": "Photo: CaecilianMurphy99 · Wikimedia Commons, Parvus major.jpg · CC BY-SA 4.0",
+    "audio": "XC1085055-clean.wav",
+    "audioCredit": "Song excerpt: João Tomás · Xeno-canto XC1085055 · CC BY-NC-SA 4.0"
+  },
+  "Eurasian Wren": {
+    "photo": "wren.jpg",
+    "photoCredit": "Photo: Andreas Trepte · Wikimedia Commons, Eurasian-Wren-Troglodytes-troglodytes.jpg · CC BY-SA 2.5",
+    "audio": "XC1075414-clean.wav",
+    "audioCredit": "Song excerpt: Lars Lachmann · Xeno-canto XC1075414 · CC BY-NC-SA 4.0"
+  }
+}

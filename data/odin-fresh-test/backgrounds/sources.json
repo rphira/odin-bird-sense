@@ -1,0 +1,13 @@
+{
+  "environment": {
+    "wind-leaves": "https://freesound.org/people/teadrinker/sounds/403051/",
+    "wind-gusts": "https://freesound.org/people/Anya_Media/sounds/523389/"
+  },
+  "speech": "https://www.openslr.org/12/",
+  "speakers": [
+    "7976",
+    "1988",
+    "777",
+    "84"
+  ]
+}

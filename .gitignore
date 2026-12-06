@@ -1,0 +1,34 @@
+.venv-birdlense/
+.stage/
+__pycache__/
+*.py[cod]
+
+# Captured clips, generated detector reports, and prior offline demo bundles.
+captures/
+results/
+birdlense_test_plan.md
+version0/
+version1/
+version1*.zip
+demo/playback/results.json
+demo/playback/off-camera.json
+demo/playback/outdoor.json
+demo/playback/field.json
+demo/playback/camera.json
+demo/playback/multiple.json
+demo/playback/pelicans.json
+demo/playback/live.json
+demo/playback/*.mp4
+
+# Raw third-party recordings and generated audio variants; retain manifests/docs.
+data/**/*.wav
+data/**/*.mp3
+data/**/*.flac
+data/**/*.audio
+
+# Local LLM weights and llama.cpp runtime builds.
+*.gguf
+**/llama.cpp/
+**/llama-cpu/
+**/llama-cuda/
+**/.demo-deps/llm/

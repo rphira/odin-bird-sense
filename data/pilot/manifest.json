@@ -1,0 +1,21 @@
+[
+  {
+    "id": "XC1002645",
+    "wav": "XC1002645.wav",
+    "sha256": "8fffcde979cba3fbe21119adfaf2fb19439bcedcae5c12552bcc7e77f431e3f4",
+    "target": "Troglodytes troglodytes",
+    "annotation": "recording-level",
+    "recordist": "W. Agster",
+    "date": "2025-04-13",
+    "location": "Miesbach near Schliersee, Germany",
+    "license": "CC BY-NC-SA 4.0",
+    "source": "https://xeno-canto.org/1002645"
+  },
+  {
+    "id": "noise-control",
+    "wav": "noise-control.wav",
+    "sha256": "4099e4c6fe9738cbfa7ea083e58b0d6b8e1aae50176e054afa2610950658a77e",
+    "target": null,
+    "source": "Synthetic Gaussian noise, seed 42"
+  }
+]

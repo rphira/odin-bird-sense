@@ -1,0 +1,20 @@
+{
+  "speech": {
+    "url": "https://www.openslr.org/12/",
+    "subset": "dev-clean",
+    "license": "CC BY 4.0",
+    "note": "Utterance paths are recorded in the speech-environment recipes."
+  },
+  "rain-and-insects": {
+    "url": "https://freesound.org/people/msx2plus/sounds/678349/",
+    "license": "CC0"
+  },
+  "tree-cricket": {
+    "url": "https://xeno-canto.org/752356",
+    "license": "CC BY-SA 4.0"
+  },
+  "tap": {
+    "description": "Local C270 recording from the muted-playback trial; ESP32 reported STRONG vibration",
+    "provenance": "recipes/tap-origin.json"
+  }
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Odin | Bird identification</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101813;color:#f5f8ee;font:18px system-ui,sans-serif}
+main{width:min(96vw,1280px);margin:2vh auto}
+h1{font-size:clamp(1.5rem,3vw,2.4rem);margin:0 0 .45rem}
+nav{margin-bottom:.55rem}
+video{display:block;width:100%;height:min(68vh,720px);background:#070b08;border-radius:12px}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+article{background:#1b2b21;border:1px solid #435749;border-radius:12px;padding:12px 18px}
+h2{font-size:clamp(.85rem,1.3vw,1.15rem);text-transform:uppercase;letter-spacing:.11em;color:#bbd9a8;margin:0 0 4px}
+p{font-size:clamp(1.05rem,2.6vw,2.4rem);font-weight:700;margin:0;line-height:1.15}
+footer{display:flex;align-items:center;justify-content:space-between;margin-top:.7rem;gap:1rem}
+button{background:#bbd9a8;color:#101813;border:0;border-radius:8px;padding:.5rem .85rem;font:inherit;cursor:pointer}
+a{color:#bbd9a8;font-size:.85rem}
+#status,#description li{font-size:1rem}
+#description{margin-top:.7rem}
+#description ul{margin:.4rem 0;padding-left:1.25rem}
+#description details{padding:.35rem 0}
+#description figure{margin:.5rem 0}
+#description img{display:block;width:min(280px,100%);height:auto}
+#description small,#description figcaption{display:block;margin:.25rem 0;color:#d0dfcb}
+#description audio{max-width:100%}
+#explanation{font-size:1rem;font-weight:400;line-height:1.5;white-space:pre-line;margin:.5rem 0}
+@media(max-width:600px){video{height:auto;aspect-ratio:16/9}article{padding:10px}}
+</style>
+<main id="stage">
+<h1>Odin</h1>
+<nav aria-label="Demo clips"><a href="live.html">Live camera</a> · <a href="./">Woodpecker</a> · <a href="?clip=off-camera">Off-camera call</a> · <a href="?clip=outdoor">Outdoor waves</a> · <a href="?clip=field">Outdoor birdsong</a> · <a href="?clip=camera">Camera test</a> · <a href="?clip=multiple">Sparrow and dove</a> · <a href="?clip=pelicans">Pelican group</a></nav>
+<video id="clip" controls playsinline preload="metadata"></video>
+<section aria-label="Bird predictions">
+<article><h2>Seen</h2><p id="seen">Loading results</p></article>
+<article><h2>Heard</h2><p id="heard">Loading results</p><small id="heard-window"></small></article>
+</section>
+<details id="description" hidden><summary>Clip description</summary><ul></ul><p id="explanation" role="status"></p></details>
+<footer><div><button id="fullscreen">Fullscreen</button> <button id="explain" type="button" disabled>Explain</button></div><a id="source" href="https://commons.wikimedia.org/wiki/File:Roffelende_grote_bonte_specht-4961687.webm">Footage by Marc Plomp · Wikimedia Commons</a></footer>
+<p id="status" role="status"></p>
+</main>
+<script type="module">
+const clip = document.querySelector('#clip');
+const status = document.querySelector('#status');
+const seenLabel = document.querySelector('#seen');
+const heardLabel = document.querySelector('#heard');
+const clips = new Map([
+  ['live', { video: 'live.mp4', results: 'live.json', multipleBirds: true,
+             credit: 'Jetson live capture · saved replay' }],
+  ['woodpecker', {
+    video: 'woodpecker.mp4', results: 'results.json',
+    source: 'https://commons.wikimedia.org/wiki/File:Roffelende_grote_bonte_specht-4961687.webm',
+    credit: 'Footage by Marc Plomp · Wikimedia Commons',
+  }],
+  ['off-camera', {
+    video: 'off-camera.mp4', results: 'off-camera.json',
+    source: 'https://xeno-canto.org/1085055',
+    credit: 'Controlled test · Great Tit recording XC1085055',
+  }],
+  ['pelicans', {
+    video: 'pelicans.mp4', results: 'pelicans.json', multipleBirds: true,
+    source: 'https://commons.wikimedia.org/wiki/File:American_White_Pelicans_fishing_in_a_group.webmhd.webm',
+    credit: 'American White Pelicans by Frank Schulenburg · excerpt · CC BY-SA 3.0',
+  }],
+  ['multiple', {
+    video: 'multiple.mp4', results: 'multiple.json', multipleBirds: true,
+    source: 'https://commons.wikimedia.org/wiki/File:Sparrow_and_dove.webm',
+    credit: 'Sparrow and dove by Julie Andreyev · transcoded · CC BY 3.0',
+  }],
+  ['camera', {
+    video: 'camera.mp4', results: 'camera.json',
+    credit: 'Jetson webcam and microphone · 30-second capture',
+  }],
+  ['field', {
+    video: 'field.mp4', results: 'field.json',
+    source: 'https://commons.wikimedia.org/wiki/File:Spring_Morning_looking_up_from_the_base_of_Dilworth_Mountain.webm',
+    credit: 'Dilworth Mountain, Kelowna · Extemporalist · CC0',
+  }],
+  ['outdoor', {
+    video: 'outdoor.mp4', results: 'outdoor.json',
+    source: 'https://commons.wikimedia.org/wiki/File:Ocean_waves.webm',
+    credit: 'Ocean waves by Matti Schneider · excerpt · CC BY-SA 3.0',
+  }],
+]);
+const demo = clips.get(new URLSearchParams(location.search).get('clip')) ?? clips.get('woodpecker');
+const start = Number(new URLSearchParams(location.search).get('start'));
+if (start > 0) {
+  clip.addEventListener('loadedmetadata', () => {
+    clip.currentTime = Math.min(start, clip.duration);
+  }, { once: true });
+}
+
+const source = document.querySelector('#source');
+if (demo.source) source.href = demo.source;
+else source.removeAttribute('href');
+source.textContent = demo.credit;
+let report;
+function stableSeen(time) {
+  // This demo clip has one bird. Vote across its recent sampled frames.
+  const current = report.seen.findLastIndex(row => row.time_s <= time);
+  if (current < 0) return 'No bird seen';
+
+  const latest = report.seen.slice(0, current + 1).findLast(row => row.birds.length);
+  if (!latest || time - latest.time_s > 1.5) return 'No bird seen';
+
+  const votes = new Map();
+  for (let index = current; index >= 0; index--) {
+    const row = report.seen[index];
+    if (time - row.time_s > 5) break;
+    const species = row.birds[0]?.predictions[0]?.[0];
+    if (species) votes.set(species, (votes.get(species) ?? 0) + 1);
+  }
+  return [...votes].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 'No bird seen';
+}
+
+function update(time = clip.currentTime) {
+  if (!report) return;
+  const window = report.heard.find(row => row.start_s <= time && time < row.end_s)
+    ?? (clip.ended ? report.heard.at(-1) : undefined);
+  const audible = window?.birds.map(bird => bird.species) ?? [];
+  if (demo.multipleBirds) {
+    const frame = report.seen.findLast(row => row.time_s <= time);
+    const counts = new Map();
+    for (const bird of frame?.birds ?? []) {
+      const label = bird.predictions[0]?.[0] ?? 'Unidentified bird';
+      counts.set(label, (counts.get(label) ?? 0) + 1);
+    }
+    const labels = [...counts].map(([label, count]) => count > 1 ? `${label} ×${count}` : label);
+    seenLabel.textContent = labels.join(' · ') || 'No bird seen';
+  } else {
+    seenLabel.textContent = stableSeen(time);
+  }
+  heardLabel.textContent = audible.join(' · ') || 'No bird heard';
+  document.querySelector('#heard-window').textContent = window
+    ? `${window.start_s.toFixed(1)}–${window.end_s.toFixed(1)} s audio window` : '';
+}
+for (const event of ['timeupdate', 'seeking', 'seeked', 'loadedmetadata', 'ended']) {
+  clip.addEventListener(event, () => {
+    if (!clip.seeking && (clip.paused || event === 'seeked' || event === 'ended'
+      || !('requestVideoFrameCallback' in clip))) update();
+  });
+}
+if ('requestVideoFrameCallback' in clip) {
+  function onFrame(_now, frame) {
+    if (!clip.seeking) update(frame.mediaTime);
+    clip.requestVideoFrameCallback(onFrame);
+  }
+  clip.requestVideoFrameCallback(onFrame);
+}
+document.querySelector('#fullscreen').addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await document.querySelector('#stage').requestFullscreen();
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
+clip.addEventListener('error', () => { status.textContent = 'Could not load the demo video.'; });
+const explain = document.querySelector('#explain');
+const explanation = document.querySelector('#explanation');
+explain.addEventListener('click', async () => {
+  explain.disabled = true;
+  document.querySelector('#description').open = true;
+  explanation.textContent = 'Generating on the Jetson…';
+  try {
+    const response = await fetch('/api/explain', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({report: demo.results}),
+    });
+    if (response.status === 501) throw new Error('Local explanations require the Odin server.');
+    const answer = await response.json();
+    if (!response.ok) throw new Error(answer.error || 'Could not generate an explanation.');
+    explanation.textContent = answer.text;
+  } catch (error) {
+    explanation.textContent = error.message;
+  } finally {
+    explain.disabled = false;
+  }
+});
+
+try {
+  const response = await fetch(demo.results);
+  if (!response.ok) throw new Error('Could not load the inference results.');
+  report = await response.json();
+  clip.src = demo.video + '?recording=' + encodeURIComponent(report.video ?? demo.video);
+  if (report.description?.lines?.length) {
+    const details = document.querySelector('#description');
+    const list = details.querySelector('ul');
+    for (const line of report.description.lines) {
+      const row = document.createElement('li');
+      row.textContent = line;
+      list.append(row);
+    }
+    const mediaResponse = await fetch('references/media.json').catch(() => null);
+    const media = mediaResponse?.ok ? await mediaResponse.json().catch(() => ({})) : {};
+    for (const reference of report.description.references ?? []) {
+      const row = document.createElement('li');
+      const card = document.createElement('details');
+      const title = document.createElement('summary');
+      title.textContent = `${reference.species} reference`;
+      card.append(title);
+      const name = document.createElement('small');
+      name.textContent = reference.scientific_name;
+      card.append(name);
+      if (reference.note) {
+        const note = document.createElement('small');
+        note.textContent = reference.note;
+        card.append(note);
+      }
+      const assets = media[reference.species];
+      if (assets?.photo) {
+        const figure = document.createElement('figure');
+        const image = document.createElement('img');
+        image.src = 'references/' + assets.photo;
+        image.alt = reference.species;
+        image.loading = 'lazy';
+        const credit = document.createElement('figcaption');
+        credit.textContent = assets.photoCredit;
+        figure.append(image, credit);
+        card.append(figure);
+      }
+      if (assets?.audio) {
+        const audio = document.createElement('audio');
+        audio.src = 'references/' + assets.audio;
+        audio.controls = true;
+        audio.preload = 'none';
+        audio.setAttribute('aria-label', `${reference.species} reference audio`);
+        audio.addEventListener('play', () => {
+          clip.pause();
+          for (const other of details.querySelectorAll('audio')) {
+            if (other !== audio) other.pause();
+          }
+        });
+        clip.addEventListener('play', () => audio.pause());
+        const credit = document.createElement('small');
+        credit.textContent = assets.audioCredit;
+        card.append(audio, credit);
+      }
+      if (!assets) {
+        const unavailable = document.createElement('small');
+        unavailable.textContent = 'Photo and audio are not bundled for this species.';
+        card.append(unavailable);
+      }
+      row.append(card);
+      list.append(row);
+    }
+    for (const context of report.description.migration_context ?? []) {
+      const row = document.createElement('li');
+      row.textContent = `Migration archive (group-level data): ${context}.`;
+      list.append(row);
+    }
+    details.hidden = false;
+    explain.disabled = false;
+  }
+  update();
+} catch (error) {
+  status.textContent = error.message;
+}
+</script>
+</html>

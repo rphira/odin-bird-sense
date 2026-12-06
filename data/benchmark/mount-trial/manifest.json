@@ -1,0 +1,49 @@
+[
+  {
+    "id": "stationary",
+    "wav": "stationary-first-playback.wav",
+    "sha256": "d0656a8bb2c65216fafc43acfeb2629bc562da533a4ffcd33af4bf9f9ee94235",
+    "target": "Troglodytes troglodytes",
+    "playback": "benchmark/XC1002645-both-5.wav",
+    "esp32_first_playback": {
+      "some vibration": 11
+    },
+    "esp32_full_capture": {
+      "some vibration": 30
+    },
+    "playback_start_utc": "2026-08-16T02:40:01+00:00",
+    "capture_start_utc": "2026-08-16T02:39:59+00:00"
+  },
+  {
+    "id": "weak",
+    "wav": "weak-first-playback.wav",
+    "sha256": "124e35fdaf0bdf0455aa065db710997beb40c0665e5fce53b03e0b32ee040fce",
+    "target": "Troglodytes troglodytes",
+    "playback": "benchmark/XC1002645-both-5.wav",
+    "esp32_first_playback": {
+      "some vibration": 11
+    },
+    "esp32_full_capture": {
+      "some vibration": 48
+    },
+    "playback_start_utc": "2026-08-16T02:40:17+00:00",
+    "capture_start_utc": "2026-08-16T02:40:15+00:00"
+  },
+  {
+    "id": "strong",
+    "wav": "strong-first-playback.wav",
+    "sha256": "8fc64e3c76fec5bfab894adb1b340ba95bb078acd04131a5c3a0e9e70b7dc6e1",
+    "target": "Troglodytes troglodytes",
+    "playback": "benchmark/XC1002645-both-5.wav",
+    "esp32_first_playback": {
+      "some vibration": 8,
+      "STRONG vibration": 3
+    },
+    "esp32_full_capture": {
+      "some vibration": 42,
+      "STRONG vibration": 6
+    },
+    "playback_start_utc": "2026-08-16T02:40:42+00:00",
+    "capture_start_utc": "2026-08-16T02:40:40+00:00"
+  }
+]

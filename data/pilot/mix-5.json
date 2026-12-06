@@ -1,0 +1,26 @@
+[
+  {
+    "id": "mix-5",
+    "wav": "mix-5.wav",
+    "sha256": "a3e573fb3dac778844247d7e4a428db5ec3eb7ce98bcee5590337e377be1390e",
+    "target": "Troglodytes troglodytes",
+    "interval": [
+      0.0,
+      3.0
+    ],
+    "target_source": {
+      "path": "C:\\Users\\varun\\Documents\\ChatGPT\\Odin\\data\\pilot\\XC1002645.wav",
+      "sha256": "8fffcde979cba3fbe21119adfaf2fb19439bcedcae5c12552bcc7e77f431e3f4"
+    },
+    "backgrounds": [
+      {
+        "path": "C:\\Users\\varun\\Documents\\ChatGPT\\Odin\\data\\pilot\\noise-control.wav",
+        "sha256": "4099e4c6fe9738cbfa7ea083e58b0d6b8e1aae50176e054afa2610950658a77e"
+      }
+    ],
+    "source_offset_s": 0,
+    "background_gain": 3.7860343035478663,
+    "common_gain": 1.0,
+    "achieved_snr_db": 4.999999999999999
+  }
+]

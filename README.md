@@ -1,0 +1,30 @@
+# ODIN Bird Sense
+
+ODIN runs two offline bird detectors on a Jetson: **Seen** analyzes video frames and **Heard** analyzes audio. The live page shows the camera preview and updates both predictions while recording. Press **Stop** to finalize and save the synchronized clip and report; saved replay pages remain available when reports are supplied locally.
+
+## Repository contents
+
+- `demo/` — live capture service, synchronized Seen/Heard pipeline, and browser interface.
+- `seen/` — visual bird detection and BirdTrace classifier code.
+- Root Python scripts — dataset preparation and detector evaluation tools.
+- `data/` — dataset manifests, source metadata, and build documentation. Raw recordings and generated audio are excluded from this repository.
+
+LLM weights and runtime binaries, captured demo clips, generated replay reports, and the packaged `version0`/`version1` snapshots are not included. Detector model weights are also external assets and must be placed at the paths configured for the Jetson deployment.
+
+## Jetson live service
+
+Install the Jetson-compatible Python dependencies and provide the Seen/Heard ONNX models, labels, FFmpeg binary, and ALSA capture configuration. The service defaults to these model paths:
+
+- Seen detector: `~/p10/yolov8n.onnx`
+- Seen BirdTrace model and labels: `birdtrace/model.onnx`, `birdtrace/classes.json`
+- Heard BirdNET model and labels: `v3-test/models/mixed.onnx`, `v3-test/labels.csv`
+
+From the project directory, start the service with:
+
+```bash
+python3 -m demo.server --bind 192.168.55.1 --port 8765
+```
+
+Open `http://192.168.55.1:8765/live.html` for the live camera interface. The live page records continuously until **Stop** is pressed. Capture and saved replay outputs are written locally and are ignored by Git.
+
+The Jetson deployment uses its system's JetPack/CUDA and ONNX Runtime setup; `requirements-windows.txt` is for the Windows development environment and is not a Jetson install manifest.

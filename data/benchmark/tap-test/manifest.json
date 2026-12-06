@@ -1,0 +1,53 @@
+[
+  {
+    "id": "clean",
+    "wav": "clean.wav",
+    "sha256": "8fffcde979cba3fbe21119adfaf2fb19439bcedcae5c12552bcc7e77f431e3f4",
+    "target": "Troglodytes troglodytes",
+    "source": "XC1002645",
+    "source_sha256": "8fffcde979cba3fbe21119adfaf2fb19439bcedcae5c12552bcc7e77f431e3f4",
+    "common_gain": 1.0
+  },
+  {
+    "id": "over-call",
+    "wav": "over-call.wav",
+    "sha256": "1169d60ee5af4d9b55daa1cfd9492688925ff5fed8b73f303e31eac4a5c70848",
+    "target": "Troglodytes troglodytes",
+    "source": "XC1002645",
+    "source_sha256": "8fffcde979cba3fbe21119adfaf2fb19439bcedcae5c12552bcc7e77f431e3f4",
+    "common_gain": 1.0,
+    "tap_capture": "strong.wav",
+    "tap_capture_sha256": "2f434fc46d68113aaeec9dffa1c05eccbecc743874f6a75c321f5b157f5919f8",
+    "tap_source_interval_s": [
+      6.66,
+      6.81
+    ],
+    "tap_offset_s": 0.2,
+    "tap_gain": 0.4534393743573111,
+    "esp32_label": "STRONG vibration",
+    "esp32_timestamp": "2026-08-16T02:40:47.147319+00:00",
+    "esp32_rms": 1.078,
+    "esp32_peak": 6.342
+  },
+  {
+    "id": "between-calls",
+    "wav": "between-calls.wav",
+    "sha256": "9ab2a05888521695240bf2a59a67282dfa09bc366587c233c3def732cdd12590",
+    "target": "Troglodytes troglodytes",
+    "source": "XC1002645",
+    "source_sha256": "8fffcde979cba3fbe21119adfaf2fb19439bcedcae5c12552bcc7e77f431e3f4",
+    "common_gain": 1.0,
+    "tap_capture": "strong.wav",
+    "tap_capture_sha256": "2f434fc46d68113aaeec9dffa1c05eccbecc743874f6a75c321f5b157f5919f8",
+    "tap_source_interval_s": [
+      6.66,
+      6.81
+    ],
+    "tap_offset_s": 0.82,
+    "tap_gain": 0.4534393743573111,
+    "esp32_label": "STRONG vibration",
+    "esp32_timestamp": "2026-08-16T02:40:47.147319+00:00",
+    "esp32_rms": 1.078,
+    "esp32_peak": 6.342
+  }
+]

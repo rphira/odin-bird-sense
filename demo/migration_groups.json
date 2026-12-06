@@ -1,0 +1,40 @@
+{
+  "source": "bird_migration_with_origin_destination.csv",
+  "groups": {
+    "crane": {
+      "name": "Crane",
+      "records": 1391,
+      "median_distance_km": 2474
+    },
+    "eagle": {
+      "name": "Eagle",
+      "records": 1426,
+      "median_distance_km": 2523
+    },
+    "goose": {
+      "name": "Goose",
+      "records": 1428,
+      "median_distance_km": 2511
+    },
+    "hawk": {
+      "name": "Hawk",
+      "records": 1464,
+      "median_distance_km": 2519
+    },
+    "stork": {
+      "name": "Stork",
+      "records": 1439,
+      "median_distance_km": 2541
+    },
+    "swallow": {
+      "name": "Swallow",
+      "records": 1423,
+      "median_distance_km": 2496
+    },
+    "warbler": {
+      "name": "Warbler",
+      "records": 1429,
+      "median_distance_km": 2515
+    }
+  }
+}
