@@ -67,4 +67,4 @@ The Jetson deployment uses its system's JetPack/CUDA and ONNX Runtime setup; `re
 
 2. BirdTrace FastViT-MA36-10K: Model card (10,480 classes, FP32 ONNX) · CC BY-NC 4.0 License
 
-3. BirdNET v3: Official GitHub repository · Model releases on Zenodo
+3. BirdNET v3: Official GitHub repository · (https://github.com/birdnet-team/birdnet-V3.0-dev)
