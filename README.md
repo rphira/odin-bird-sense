@@ -61,9 +61,10 @@ Open `http://192.168.55.1:8765/live.html` for the live camera interface. The liv
 
 The Jetson deployment uses its system's JetPack/CUDA and ONNX Runtime setup; `requirements-windows.txt` is for the Windows development environment and is not a Jetson install manifest.
 
-Sources
-YOLOv8n: Ultralytics YOLOv8 – GitHub · Documentation · AGPL-3.0 License
+## Sources
 
-BirdTrace FastViT-MA36-10K: Model card (10,480 classes, FP32 ONNX) · CC BY-NC 4.0 License
+1. YOLOv8n: Ultralytics YOLOv8 – GitHub · Documentation · AGPL-3.0 License
 
-BirdNET v3: Official GitHub repository · Model releases on Zenodo
+2. BirdTrace FastViT-MA36-10K: Model card (10,480 classes, FP32 ONNX) · CC BY-NC 4.0 License
+
+3. BirdNET v3: Official GitHub repository · Model releases on Zenodo
