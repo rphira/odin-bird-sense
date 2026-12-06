@@ -1,4 +1,4 @@
-# ODIN Bird Sense
+# ODIN Bird Sense (Youtube: https://www.youtube.com/watch?v=vniFLJppTzg&feature=youtu.be)
 
 ODIN runs two offline bird detectors on a Jetson: **Seen** analyzes video frames and **Heard** analyzes audio. The live page shows the camera preview and updates both predictions while recording. Press **Stop** to finalize and save the synchronized clip and report; saved replay pages remain available when reports are supplied locally.
 
