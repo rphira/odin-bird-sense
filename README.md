@@ -11,6 +11,14 @@ ODIN runs two offline bird detectors on a Jetson: **Seen** analyzes video frames
 
 LLM weights and runtime binaries, captured demo clips, generated replay reports, and the packaged `version0`/`version1` snapshots are not included. Detector model weights are also external assets and must be placed at the paths configured for the Jetson deployment.
 
+## Detector models
+
+- **Seen — YOLOv8n (ONNX):** detects bird regions in each video frame.
+- **Seen — BirdTrace (ONNX, FP32):** classifies the detected bird crops into species labels.
+- **Heard — BirdNET v3 (mixed-precision ONNX):** classifies bird sounds from audio windows.
+
+The model files are not included; their source links can be added here later.
+
 ## Jetson live service
 
 Install the Jetson-compatible Python dependencies and provide the Seen/Heard ONNX models, labels, FFmpeg binary, and ALSA capture configuration. The service defaults to these model paths:
