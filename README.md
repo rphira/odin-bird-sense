@@ -23,7 +23,7 @@ The model files are not included; their source links can be added here later.
 
 Install the Jetson-compatible Python dependencies and provide the Seen/Heard ONNX models, labels, FFmpeg binary, and ALSA capture configuration. The service defaults to these model paths:
 
-- Seen detector: `~/p10/yolov8n.onnx`
+- Seen detector: `~/yolov8n.onnx`
 - Seen BirdTrace model and labels: `birdtrace/model.onnx`, `birdtrace/classes.json`
 - Heard BirdNET model and labels: `v3-test/models/mixed.onnx`, `v3-test/labels.csv`
 
