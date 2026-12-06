@@ -19,6 +19,30 @@ LLM weights and runtime binaries, captured demo clips, generated replay reports,
 
 The model files are not included; their source links can be added here later.
 
+## System design
+
+```mermaid
+flowchart LR
+    Camera[Camera video] --> Capture[FFmpeg synchronized capture]
+    Mic[Microphone audio] --> Capture
+
+    Capture --> Preview[Live preview]
+    Capture --> Frames[Sample video frames at 2 fps]
+    Frames --> YOLO[YOLOv8n detects bird regions]
+    YOLO --> Crops[Detected bird crops]
+    Crops --> Trace[BirdTrace species classifier]
+
+    Capture --> Windows[3 second audio windows]
+    Windows --> BirdNET[BirdNET v3 sound classifier]
+
+    Trace --> Results[Timestamped Seen and Heard results]
+    BirdNET --> Results
+    Results --> UI[Live browser interface]
+
+    Stop[Stop button] -. stops .-> Capture
+    Capture --> Recording[Local MP4 and JSON report]
+```
+
 ## Jetson live service
 
 Install the Jetson-compatible Python dependencies and provide the Seen/Heard ONNX models, labels, FFmpeg binary, and ALSA capture configuration. The service defaults to these model paths:
