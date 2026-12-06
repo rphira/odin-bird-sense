@@ -63,8 +63,8 @@ The Jetson deployment uses its system's JetPack/CUDA and ONNX Runtime setup; `re
 
 ## Sources
 
-1. YOLOv8n: Ultralytics YOLOv8 – GitHub · Documentation · AGPL-3.0 License
+1. YOLOv8n: Ultralytics YOLOv8 – GitHub · (https://github.com/ultralytics/yolov8)
 
-2. BirdTrace FastViT-MA36-10K: Model card (10,480 classes, FP32 ONNX) · CC BY-NC 4.0 License
+2. BirdTrace FastViT-MA36-10K: Model card (10,480 classes, FP32 ONNX) · (https://huggingface.co/warden123/BirdTrace-FastViT-MA36-10K)
 
 3. BirdNET v3: Official GitHub repository · (https://github.com/birdnet-team/birdnet-V3.0-dev)
